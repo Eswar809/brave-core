@@ -1782,7 +1782,9 @@ public abstract class BraveActivity extends ChromeActivity
             };
 
     private void checkAppUpdate() {
-        mAppUpdateManager = AppUpdateManagerFactory.create(BraveActivity.this);
+        if (mAppUpdateManager == null) {
+            mAppUpdateManager = AppUpdateManagerFactory.create(BraveActivity.this);
+        }
         mAppUpdateManager.registerListener(mInstallStateUpdatedListener);
 
         Task<AppUpdateInfo> appUpdateInfoTask = mAppUpdateManager.getAppUpdateInfo();
@@ -1802,7 +1804,9 @@ public abstract class BraveActivity extends ChromeActivity
 
     // Flexible updates are handled by upstream's InAppUpdateController.
     private void checkAppUpdateForUpstreamFlow() {
-        mAppUpdateManager = AppUpdateManagerFactory.create(BraveActivity.this);
+        if (mAppUpdateManager == null) {
+            mAppUpdateManager = AppUpdateManagerFactory.create(BraveActivity.this);
+        }
         mAppUpdateManager
                 .getAppUpdateInfo()
                 .addOnSuccessListener(
